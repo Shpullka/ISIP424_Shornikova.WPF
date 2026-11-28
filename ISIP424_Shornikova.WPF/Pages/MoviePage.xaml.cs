@@ -47,11 +47,11 @@ namespace ISIP424_Shornikova.WPF.Pages
                 if (Core.IsAuthorized == false)
                 {
                     MessageBox.Show("Для покупки билета нужно авторизоваться!", "Внимание!", MessageBoxButton.OK, MessageBoxImage.Exclamation);
-                    //NavigationService.Navigate(new AuthPage());
+                    NavigationService.Navigate(new AuthPage());
                 }
                 else
                 {
-                    //NavigationService.Navigate(new SessionPage(selected));
+                    NavigationService.Navigate(new SessionPage(selected));
                 }
             }
         }
