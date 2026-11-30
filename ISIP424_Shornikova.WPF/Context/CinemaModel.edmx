@@ -77,7 +77,7 @@
           <Property Name="UserID" Type="int" Nullable="false" />
           <Property Name="SessionID" Type="int" Nullable="false" />
           <Property Name="SeatID" Type="int" Nullable="false" />
-          <Property Name="PurchaseDate" Type="datetime" Nullable="false" />
+          <Property Name="PurchaseDate" Type="datetime2" Precision="7" Nullable="false" />
         </EntityType>
         <EntityType Name="User">
           <Key>
@@ -305,7 +305,7 @@
           <Property Name="UserID" Type="Int32" Nullable="false" />
           <Property Name="SessionID" Type="Int32" Nullable="false" />
           <Property Name="SeatID" Type="Int32" Nullable="false" />
-          <Property Name="PurchaseDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="PurchaseDate" Type="DateTime" Nullable="false" Precision="7" />
           <NavigationProperty Name="Seat" Relationship="Self.FK_Ticket_Seat" FromRole="Ticket" ToRole="Seat" />
           <NavigationProperty Name="Session" Relationship="Self.FK_Ticket_Session" FromRole="Ticket" ToRole="Session" />
           <NavigationProperty Name="User" Relationship="Self.FK_Ticket_User" FromRole="Ticket" ToRole="User" />

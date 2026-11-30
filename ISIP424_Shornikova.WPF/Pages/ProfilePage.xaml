@@ -13,29 +13,35 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,20">
             <TextBlock x:Name="UserInfo" FontSize="20" FontWeight="Bold"/>
-            <Button Content="Выйти из аккаунта" Click="LogoutBtn_Click" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+            <Button Content="Выйти из аккаунта" Click="LogoutBtn_Click" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0" Padding="5"/>
         </StackPanel>
 
-        <ListBox Grid.Row="1" x:Name="TicketsList">
+        <ListBox Grid.Row="1" x:Name="TicketsList" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Gray" BorderThickness="1" Margin="0,5" Padding="10">
+                    <Border BorderBrush="Gray" BorderThickness="1" Margin="0,5,0,5" Padding="10">
                         <StackPanel>
-                            <TextBlock Text="{Binding Session.Movie.Title, StringFormat='Фильм: {0}'}" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding Session.StartTime, StringFormat='Дата: {0:dd.MM.yyyy HH:mm}'}"/>
-                            <TextBlock Text="{Binding Session.Hall.Name, StringFormat='Зал: {0}'}"/>
-                            <TextBlock Text="{Binding Seat.RowNumber, StringFormat='Ряд: {0}'}"/>
-                            <TextBlock Text="{Binding Seat.SeatNumber, StringFormat='Место: {0}'}"/>
+                            <TextBlock Text="{Binding Session.Movie.Title, StringFormat='Фильм: {0}'}" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="{Binding Session.StartTime, StringFormat='Дата: {0:dd.MM.yyyy HH:mm}'}" Margin="0,5,0,0"/>
+                            <TextBlock Text="{Binding Session.Hall.Name, StringFormat='Зал: {0}'}" Margin="0,2,0,0"/>
+
+                            <TextBlock Margin="0,5,0,0">
+                                <Run Text="Ряд: "/>
+                                <Run Text="{Binding Seat.RowNumber}"/>
+                                <Run Text=", Место: "/>
+                                <Run Text="{Binding Seat.SeatNumber}"/>
+                            </TextBlock>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <Button Grid.Row="2" Content="На главную" Click="BackBtn_Click" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+        <Button Grid.Row="2" Content="На главную" Click="BackBtn_Click" Width="150" HorizontalAlignment="Left" Margin="0,15,0,0" Padding="5"/>
     </Grid>
 </Page>

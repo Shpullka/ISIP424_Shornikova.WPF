@@ -90,7 +90,7 @@ namespace ISIP424_Shornikova.WPF.Pages
             }
             if (selectedIDs.Count == 0)
             {
-                MessageBox.Show("Выберите хотя бы одно место!");
+                MessageBox.Show("Выберите хотя бы одно место!", "Внимание!", MessageBoxButton.OK, MessageBoxImage.Exclamation);
                 return;
             }
             NavigationService.Navigate(new CheckoutPage(_currentSession, selectedIDs));

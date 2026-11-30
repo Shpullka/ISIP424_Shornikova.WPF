@@ -12,15 +12,25 @@
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <TextBlock x:Name="HeaderText" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Grid.Row="0" />
-        <TextBlock Text="Экран" HorizontalAlignment="Center" Margin="0,20,0,10" FontWeight="Bold" Background="LightGray" Width="400" TextAlignment="Center" Grid.Row="0" VerticalAlignment="Bottom" />
+
+        <Border Grid.Row="1" HorizontalAlignment="Center" Margin="0,15,0,15">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="LightGray" Offset="0" />
+                    <GradientStop Color="White" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <TextBlock Text="Экран" FontWeight="Bold" Width="400" TextAlignment="Center" Padding="0,4" />
+        </Border>
 
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
-            <ItemsControl x:Name="SeatsItemsControl" HorizontalAlignment="Center">
+            <ItemsControl x:Name="SeatsItemsControl" HorizontalAlignment="Center" Margin="0,10,0,10">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <UniformGrid Columns="10" />
@@ -52,11 +62,11 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
-        
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
             <Button Content="Сбросить выбор" Click="ClearBtn_Click" Width="150" Height="35" Margin="0,0,10,0" />
-            <Button Content="Оформить билет" Click="CheckoutBtn_Click" Width="150" Height="35" />
-            <Button Content="Назад" Click="BackBtn_Click" Width="100" Height="35" Margin="10,0,0,0" />
+            <Button Content="Оформить билет" Click="CheckoutBtn_Click" Width="150" Height="35" Margin="0,0,10,0" />
+            <Button Content="Назад" Click="BackBtn_Click" Width="100" Height="35" />
         </StackPanel>
     </Grid>
 </Page>

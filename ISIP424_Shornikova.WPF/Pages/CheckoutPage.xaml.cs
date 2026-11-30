@@ -46,13 +46,12 @@ namespace ISIP424_Shornikova.WPF.Pages
                 Core.Context.Ticket.Add(ticket);
             }
             Core.Context.SaveChanges();
-            MessageBox.Show("Билеты успешно куплены!");
+            MessageBox.Show("Билеты успешно куплены!", "Поздравляем!", MessageBoxButton.OK, MessageBoxImage.Asterisk);
             NavigationService.Navigate(new MainPage());
         }
 
         private void CancelBtn_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("jfhg");
             NavigationService.Navigate(new SessionPage(_session));
         }
 
