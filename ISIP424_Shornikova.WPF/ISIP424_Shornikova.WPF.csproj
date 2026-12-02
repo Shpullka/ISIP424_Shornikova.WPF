@@ -35,8 +35,17 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -63,12 +72,122 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Context\assembly_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\basepart_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\boardformfactorcase_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\casesize_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\case_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\certificate_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\Computer.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Computer.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\Computer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\Computer.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Computer.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Context\cpu_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\fandimension_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\formfactor_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\gpuinterface_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\gpu_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\hdd_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\igpu_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\manufacturer_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\memorytype_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\motherboard_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\partassembly_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\parttype_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\powersupply_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\processorcooler_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\ram_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\socketprocessorcooler_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\socket_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\ssd_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\storagedeviceinterface_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\storagedevicetype_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\storagedevice_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\videoconnectorgpu_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Context\videoconnector_.cs">
+      <DependentUpon>Computer.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Core.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\BuilderPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Pages\BuilderPage.xaml.cs">
+      <DependentUpon>BuilderPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -86,6 +205,14 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EntityDeploy Include="Context\Computer.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Computer.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Context\Computer.edmx.diagram">
+      <DependentUpon>Computer.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -93,6 +220,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Context\Computer.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Computer.Context.cs</LastGenOutput>
+      <DependentUpon>Computer.edmx</DependentUpon>
+    </Content>
+    <Content Include="Context\Computer.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Computer.edmx</DependentUpon>
+      <LastGenOutput>Computer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
