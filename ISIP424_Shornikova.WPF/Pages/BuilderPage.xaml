@@ -41,9 +41,10 @@
                                 <StackPanel>
                                     <Image Source="{Binding image}" Height="100" Stretch="Uniform" />
                                     <TextBlock Text="{Binding name}" FontWeight="Bold" TextWrapping="Wrap" Height="40" />
-                                    <TextBlock Text="{Binding manufacturer.name}" FontSize="10" Foreground="Gray" />
-                                    <TextBlock Text="{Binding price, StringFormat={}{0:C}}" FontSize="14" Foreground="Green" FontWeight="Bold" />
-                                    <Button Content="Добавить" Height="25" Margin="0,5,0,0" Tag="{Binding}" Click="BtnAddPart_Click" />
+                                    <TextBlock Text="{Binding manufacturer_name}" FontSize="10" Foreground="Black" />
+                                    <TextBlock Text="{Binding specs_text}" FontSize="10" Foreground="DarkSlateGray" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    <TextBlock Text="{Binding price, StringFormat={}{0:C0}}" FontSize="14" Foreground="Green" FontWeight="Bold" />
+                                    <Button Content="Добавить" Height="25" Margin="0,5,0,0" Tag="{Binding original}" Click="BtnAddPart_Click" />
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
