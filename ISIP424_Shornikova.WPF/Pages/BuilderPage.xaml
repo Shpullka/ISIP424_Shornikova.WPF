@@ -43,7 +43,7 @@
                                     <TextBlock Text="{Binding name}" FontWeight="Bold" TextWrapping="Wrap" Height="40" />
                                     <TextBlock Text="{Binding manufacturer_name}" FontSize="10" Foreground="Black" />
                                     <TextBlock Text="{Binding specs_text}" FontSize="10" Foreground="DarkSlateGray" TextWrapping="Wrap" Margin="0,2,0,0" />
-                                    <TextBlock Text="{Binding price, StringFormat={}{0:C0}}" FontSize="14" Foreground="Green" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding price, StringFormat={}{0:N0} ₽}" FontSize="14" Foreground="Green" FontWeight="Bold" />
                                     <Button Content="Добавить" Height="25" Margin="0,5,0,0" Tag="{Binding original}" Click="BtnAddPart_Click" />
                                 </StackPanel>
                             </Border>
@@ -61,7 +61,20 @@
             </Grid.RowDefinitions>
 
             <TextBlock Text="Выбранные комплектующие" FontSize="16" FontWeight="Bold" Margin="5" />
-            <ListBox x:Name="LstSelected" Grid.Row="1" DisplayMemberPath="name" Margin="5" />
+            <ListBox x:Name="LstSelected" Grid.Row="1" Margin="5">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding name}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding price, StringFormat={}{0:N0} ₽}" FontWeight="Bold" Foreground="Green" Margin="10,0,0,0"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
             <StackPanel Grid.Row="2" Margin="5">
                 <TextBlock Text="Итоговая цена:" FontWeight="Bold" />
                 <TextBlock x:Name="TxtTotalPrice" FontSize="20" Foreground="Blue" FontWeight="Bold" />

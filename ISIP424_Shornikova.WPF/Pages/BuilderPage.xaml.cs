@@ -112,7 +112,7 @@ namespace ISIP424_Shornikova.WPF.Pages
             {
                 total += part.price;
             }
-            TxtTotalPrice.Text = total.ToString();
+            TxtTotalPrice.Text = total.ToString("N0") + " ₽";
         }
 
         private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e)
