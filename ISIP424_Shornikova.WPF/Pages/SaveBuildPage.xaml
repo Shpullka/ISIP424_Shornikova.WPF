@@ -39,9 +39,9 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel>
                             <TextBlock Text="{Binding name}" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding manufacturer.name}" FontSize="10" Foreground="Gray"/>
+                            <TextBlock Text="{Binding manufacturer_.name}" FontSize="10" Foreground="Gray"/>
                         </StackPanel>
-                        <TextBlock Grid.Column="1" Text="{Binding price, StringFormat={}{0:C}}" Foreground="Green" FontWeight="Bold" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding price, StringFormat={}{0:N0} ₽}" Foreground="Green" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0" />
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>
