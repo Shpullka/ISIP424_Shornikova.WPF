@@ -36,9 +36,9 @@
             </StackPanel>
         </Grid>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <ListBox x:Name="MoviesListBox" BorderThickness="0" Background="Transparent"
-                     MouseDoubleClick="MoviesListBox_MouseDoubleClick">
+                     MouseDoubleClick="MoviesListBox_MouseDoubleClick" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
                         <WrapPanel Orientation="Horizontal" />

@@ -5,12 +5,14 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace ISIP424_Shornikova.WPF.Pages
 {
     internal class SeatViewModel : INotifyPropertyChanged
     {
         private bool _isSelected;
+        private Visibility _seatVisibility = Visibility.Visible;
         public int ID { get; set; }
         public int Row { get; set; }
         public int Number { get; set; }
@@ -23,6 +25,16 @@ namespace ISIP424_Shornikova.WPF.Pages
             {
                 _isSelected = value;
                 OnPropertyChanged("IsSelected");
+            }
+        }
+
+        public Visibility SeatVisibility
+        {
+            get { return _seatVisibility; }
+            set
+            {
+                _seatVisibility = value;
+                OnPropertyChanged("SeatVisibility");
             }
         }
 

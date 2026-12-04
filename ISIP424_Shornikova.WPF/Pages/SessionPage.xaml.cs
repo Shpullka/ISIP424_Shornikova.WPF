@@ -1,6 +1,7 @@
 ﻿using ISIP424_Shornikova.WPF.Context;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace ISIP424_Shornikova.WPF.Pages
     {
         private Session _currentSession;
         private List<SeatViewModel> _seat = new List<SeatViewModel>();
+        private bool _isHidingBooked = false;
 
         public SessionPage(Session session)
         {
@@ -52,6 +54,35 @@ namespace ISIP424_Shornikova.WPF.Pages
                 _seat.Add(selected);
             }
             SeatsItemsControl.ItemsSource = _seat;
+        }
+
+        private void HideBookedBtn_Click(object sender, RoutedEventArgs e)
+        {
+            _isHidingBooked = !_isHidingBooked;
+            if (_isHidingBooked)
+            {
+                HideBookedBtn.Content = "Показать занятые";
+            }
+            else
+            {
+                HideBookedBtn.Content = "Скрыть занятые";
+            }
+
+            foreach (var seat in _seat)
+            {
+                if (seat.IsBooked)
+                {
+                    if (_isHidingBooked)
+                    {
+                        seat.SeatVisibility = Visibility.Hidden;
+                    }
+                    else
+                    {
+                        seat.SeatVisibility = Visibility.Visible;
+                    }
+                }
+            }
+            SeatsItemsControl.Items.Refresh();
         }
 
         private void Seat_Click(object sender, RoutedEventArgs e)

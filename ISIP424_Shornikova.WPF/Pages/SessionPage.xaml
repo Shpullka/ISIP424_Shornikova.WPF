@@ -33,13 +33,13 @@
             <ItemsControl x:Name="SeatsItemsControl" HorizontalAlignment="Center" Margin="0,10,0,10">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <UniformGrid Columns="10" />
+                        <UniformGrid Rows="2" Columns="5" />
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
 
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Button Content="{Binding Number}" Width="35" Height="35" Margin="3" Click="Seat_Click">
+                        <Button Content="{Binding Number}" Width="35" Height="35" Margin="3" Click="Seat_Click" Visibility="{Binding SeatVisibility}">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Background" Value="LightGreen"/>
@@ -64,6 +64,7 @@
         </ScrollViewer>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15,0,0">
+            <Button x:Name="HideBookedBtn" Content="Скрыть занятые" Click="HideBookedBtn_Click" Width="150" Height="35" Margin="0,0,10,0" />
             <Button Content="Сбросить выбор" Click="ClearBtn_Click" Width="150" Height="35" Margin="0,0,10,0" />
             <Button Content="Оформить билет" Click="CheckoutBtn_Click" Width="150" Height="35" Margin="0,0,10,0" />
             <Button Content="Назад" Click="BackBtn_Click" Width="100" Height="35" />
