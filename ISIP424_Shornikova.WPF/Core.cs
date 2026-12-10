@@ -14,7 +14,11 @@ namespace ISIP424_Shornikova.WPF
         {
             public Products Product { get; set; }
             public int Quantity { get; set; }
-            public decimal Total => Product.Price * Quantity;
+            public decimal Total
+            {
+                get { return Product.Price* Quantity; }
+                set { }
+            }
         }
 
         public static class Cart
