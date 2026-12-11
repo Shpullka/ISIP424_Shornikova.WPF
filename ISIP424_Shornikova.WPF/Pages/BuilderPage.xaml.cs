@@ -30,6 +30,8 @@ namespace ISIP424_Shornikova.WPF.Pages
             Core.AllPaths = Core.Context.basepart_.Include(p => p.manufacturer_).Include(p => p.parttype_).ToList();
             CmbManufacturer.Items.Add("Все производители");
             var manufacturers = Core.Context.manufacturer_.ToList();
+            //manufacturers.Insert(0,"");
+            //CmbManufacturer.ite
             foreach (var m in manufacturers)
             {
                 CmbManufacturer.Items.Add(m.name);
