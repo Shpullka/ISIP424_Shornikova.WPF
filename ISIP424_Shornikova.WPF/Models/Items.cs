@@ -31,7 +31,7 @@ namespace ISIP424_Shornikova.WPF.Models
         }
     }
 
-    public class HealthPotion : Item
+    public class HealthPotion : Items
     {
         public override string Description
         {
